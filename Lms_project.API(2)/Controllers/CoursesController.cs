@@ -34,8 +34,7 @@ namespace Lms_project.API_2_.Controllers
         }
         [HttpGet("CountAllCourses")]
         [Authorize(Roles = Roles.Admin)]
-        public async Task<ActionResult<int>> Count()
-        {
+        public async Task<ActionResult<int>> Count() {
             int count = await service.Count();
 
             return Ok(new { message = $"The total number of courses is {count}" });
@@ -88,8 +87,7 @@ namespace Lms_project.API_2_.Controllers
         }
         [HttpPut("Id:int")]
         [Authorize(Roles = Roles.Admin)]
-        public async Task<ActionResult<Course>> EditCourse(int Id, UpdateCourseDto course)
-        {
+        public async Task<ActionResult<Course>> EditCourse(int Id, UpdateCourseDto course) {
             try
             {
 
@@ -120,9 +118,8 @@ namespace Lms_project.API_2_.Controllers
         }
         [HttpDelete]
         [Authorize(Roles = Roles.Admin)]
-        public async Task<ActionResult<Course>> DeleteCourse(int Id)
-        {
-            var searchForCourse = await service.DeleteCourseAsync(Id);
+        public async Task<ActionResult<Course>> DeleteCourse(int Id) {
+            var searchForCourse =await  service.DeleteCourseAsync(Id);
             if (searchForCourse != null)
             {
 
@@ -132,18 +129,17 @@ namespace Lms_project.API_2_.Controllers
             else
             {
                 return BadRequest(searchForCourse);
-
-
+            
+            
             }
-
-
+        
+        
         }
         [HttpPost("UploadImg")]
         [Authorize(Roles = Roles.Admin)]
-        public async Task<ActionResult> UploadImg(IFormFile file)
-        {
+        public async Task<ActionResult> UploadImg(IFormFile file) { 
             await using var stream = file.OpenReadStream();
-            var url = await imageService.SaveCourseImageAsync(stream, file.FileName, file.Length);
+            var url=await imageService.SaveCourseImageAsync(stream, file.FileName, file.Length);
             return Ok(new { imgUrl = url });
 
 
