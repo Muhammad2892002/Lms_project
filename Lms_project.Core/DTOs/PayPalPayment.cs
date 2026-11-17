@@ -7,13 +7,11 @@ namespace Lms_project.Core.DTOs
 {
     public record PayPalPayment(string PayPalOrderId, string approvalLinks);
     public record PayPalOrderResponse(
-  [property: JsonPropertyName("id")]
-    string Id,
+        [property: JsonPropertyName("id")] string Id,
+     [property: JsonPropertyName("links")] List<PayPalLink> Links,
 
-  [property: JsonPropertyName("links")]
-    List<PayPalLink> Links,
-  [property:JsonPropertyName("status")]
- string? Status
+  [property: JsonPropertyName("status")] string? Status
+
 );
 
     public record PayPalLink(
