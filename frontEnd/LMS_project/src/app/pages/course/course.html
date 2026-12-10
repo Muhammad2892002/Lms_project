@@ -1,0 +1,26 @@
+<p>course works!</p>
+<p>{{courseId}}</p>
+<div class="row">
+    <div class="col-md-4">
+        <button routerLink="overview" class="btn btn-outline-info">OverView</button>
+    </div>
+      <div class="col-md-4">
+        <button routerLink="lessons" class="btn btn-outline-info">Lessons</button>
+    </div>
+      <div class="col-md-4">
+        <button routerLink="review" class="btn btn-outline-info">Review</button>
+    </div>
+</div>
+<div>
+<router-outlet></router-outlet>    
+</div>
+
+<!-- @for(item of getcourseById();track item.id){
+    <p>{{item.id}}</p>
+    <p>{{item.title}}</p>
+    <p>{{item.description}}</p>
+    <p>{{item.price}}</p>
+    <p>{{item.availableSeats}}/{{item.maximumSeats}}</p>
+    <p>{{item.Category}}</p>
+
+} -->

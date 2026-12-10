@@ -1,0 +1,38 @@
+<h2>Employee Form</h2>
+
+<label>Name:</label>
+<input type="text" [(ngModel)]="name">
+
+<br><br>
+
+<label>Email:</label>
+<input type="email" [(ngModel)]="email">
+
+<br><br>
+
+<label>Salary:</label>
+<input type="number"
+       [(ngModel)]="salary"
+       (ngModelChange)="applyBonus()">
+
+<br><br>
+
+<label>Bonus:</label>
+<input type="number"
+       [(ngModel)]="bonus"
+       (ngModelChange)="applyBonus()">
+
+<br><br>
+
+<button (click)="applyBonus()">Apply Bonus</button>
+<button (click)="clearForm()">Clear</button>
+
+<hr>
+
+<h3>Employee Information</h3>
+
+<p>Name: {{ name }}</p>
+<p>Email: {{ email }}</p>
+<p>Original Salary: {{ salary }}</p>
+<p>Bonus: {{ bonus }}</p>
+<p>Final Salary: {{ finalSalary }}</p>

@@ -1,0 +1,231 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.error-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+  padding: 40px;
+  background: #f7f8ff;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* Illustration */
+
+.illustration {
+  position: relative;
+  width: 420px;
+  height: 400px;
+  background: #e8eaff;
+  border-radius: 48% 52% 42% 58%;
+}
+
+.planet {
+  position: absolute;
+  width: 340px;
+  height: 130px;
+  bottom: 25px;
+  left: 40px;
+  background: #b6bce8;
+  border-radius: 50%;
+  box-shadow: inset 0 -15px 0 #969fd6;
+}
+
+.crater {
+  position: absolute;
+  background: #858fcb;
+  border-radius: 50%;
+}
+
+.crater-one {
+  width: 35px;
+  height: 35px;
+  top: 35px;
+  left: 60px;
+}
+
+.crater-two {
+  width: 25px;
+  height: 25px;
+  top: 65px;
+  right: 65px;
+}
+
+.crater-three {
+  width: 20px;
+  height: 20px;
+  top: 25px;
+  right: 120px;
+}
+
+/* Astronaut */
+
+.astronaut {
+  position: absolute;
+  bottom: 95px;
+  left: 135px;
+  z-index: 2;
+}
+
+.helmet {
+  width: 145px;
+  height: 145px;
+  background: white;
+  border: 9px solid #25336f;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.visor {
+  width: 105px;
+  height: 100px;
+  background: #25234e;
+  border-radius: 50%;
+  border: 5px solid #8d91d7;
+}
+
+.body {
+  width: 120px;
+  height: 105px;
+  background: white;
+  border: 7px solid #25336f;
+  border-radius: 35px;
+  margin: -5px auto 0;
+}
+
+.control {
+  width: 45px;
+  height: 30px;
+  background: #8996e5;
+  border: 4px solid #25336f;
+  border-radius: 8px;
+  margin: 25px auto;
+}
+
+.leg {
+  position: absolute;
+  width: 48px;
+  height: 75px;
+  background: white;
+  border: 6px solid #25336f;
+  border-radius: 25px;
+  bottom: -40px;
+}
+
+.leg-one {
+  left: 5px;
+  transform: rotate(-15deg);
+}
+
+.leg-two {
+  right: 5px;
+  transform: rotate(15deg);
+}
+
+/* Stars */
+
+.star {
+  position: absolute;
+  color: #657ce9;
+  font-size: 35px;
+}
+
+.star-one {
+  top: 20px;
+  right: 60px;
+}
+
+.star-two {
+  top: 130px;
+  left: 30px;
+}
+
+.star-three {
+  top: 70px;
+  left: 180px;
+  font-size: 45px;
+}
+
+/* Text */
+
+.error-content {
+  max-width: 480px;
+  text-align: center;
+}
+
+.error-content h1 {
+  font-size: clamp(100px, 15vw, 170px);
+  font-weight: 900;
+  color: #1d2b5e;
+  margin: 0;
+  line-height: 1;
+}
+
+.error-content h2 {
+  font-size: 38px;
+  color: #1d2b5e;
+  margin: 25px 0;
+}
+
+.error-content p {
+  color: #626b91;
+  font-size: 19px;
+  line-height: 1.7;
+  margin-bottom: 35px;
+}
+
+/* Button */
+
+.home-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 40px;
+  background: #4165e9;
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 50px;
+  transition: 0.3s;
+}
+
+.home-button span {
+  font-size: 25px;
+}
+
+.home-button:hover {
+  background: #294bc4;
+  transform: translateY(-4px);
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+  .error-container {
+    flex-direction: column;
+    gap: 35px;
+    padding: 30px 15px;
+  }
+
+  .illustration {
+    width: min(100%, 420px);
+    transform: scale(0.85);
+    margin: -25px 0;
+  }
+
+  .error-content h1 {
+    font-size: 110px;
+  }
+
+  .error-content h2 {
+    font-size: 30px;
+  }
+}

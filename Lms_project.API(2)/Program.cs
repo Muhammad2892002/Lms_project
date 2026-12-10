@@ -80,6 +80,10 @@ builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 //------------------------------------------------------------------------- JWT Authentication and Authorization Configuration
 var jwt = builder.Configuration.GetSection("jwt").Get<JwtSetting>();
+var section = builder.Configuration.GetSection("Jwt");
+
+Console.WriteLine(section.Exists());
+Console.WriteLine(section["Issuer"]);
 builder.Services.Configure<JwtSetting>(builder.Configuration.GetSection("jwt"));
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(
     options => options.TokenValidationParameters = new TokenValidationParameters
