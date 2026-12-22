@@ -6,6 +6,11 @@
          <h3 id="Crstitle" class="mb-15 wow fadeInUp" data-wow-delay=".2s">All Courses</h3>
   
        </div>
+       <button (click)="LoadDataFromAPI()">Load Data</button>
+       <div><span>Cart Items: {{cartLength()}}</span>    <span>Total Price: {{totalPrice()|currency:'JOD':'symbol':'1.1-1'}}</span></div>
+        @for(item of Cart();track item.id){
+  <span> title: {{item.title}}        Price: {{item.price|currency:'JOD':'symbol':'1.1-1'}}</span>
+ }
        <div class="row">
         <div class="col-md-2">
           <button class="btn btn-outline-primary"(click)="filterByCategory('FS')" >Full Stack</button>
@@ -42,7 +47,7 @@
              </svg>                  
          </div>
          <div class="content">
-           <h5 [ngStyle]="changeTitleStyle(item.availableSeats,item.maximumSeats)">{{item.title|titlecase|slice:0:1}}</h5>
+           <h5 [ngStyle]="changeTitleStyle(item.availableSeats,item.maximumSeats)">{{item.title|titlecase}}</h5>
            <p>{{item.description|truncate:32}}</p>
            <p>{{item.startDate|date:'fullDate'|uppercase}}</p>
            <p>{{item.discount|percent}}</p>
@@ -53,6 +58,7 @@
            @let seatPrecentage=item.availableSeats/item.maximumSeats;
            <p [ngClass]="changeStylebasedSeats(item.availableSeats,item.maximumSeats)" class="text-success"><b>{{item.availableSeats}}/{{item.maximumSeats}}</b></p>
            <a [routerLink]="['/course',item.id]"  class="btn btn-outline-primary">View Details</a>
+           <button class="btn btn-outline-success" (click)="addToCart(item)">Add to Cart</button>
           
 
 
@@ -90,6 +96,7 @@
    </div>
 
  </div>
+
 
 </section>
  <button [routerLink]="'/Pricing'" fragment="gtstarted" class="btn btn-outline-info">Up</button>

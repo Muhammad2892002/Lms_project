@@ -1,0 +1,12 @@
+<div class="pagination-part">
+   <button class="btn btn-outline-primary" 
+     (click)="previousPage()"
+
+   [disabled]="currentPage()==1 ||disableFlag()"
+   >Prevuios</button>
+    {{currentPage()}} of {{totalPages()}} Pages
+     <button class="btn btn-outline-primary"
+       (click)="nextPage()"
+     [disabled]="currentPage()==totalPages() ||disableFlag()"
+     >Next</button>
+</div>

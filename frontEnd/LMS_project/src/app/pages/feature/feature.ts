@@ -1,8 +1,10 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject,signal,OnInit,computed,effect} from '@angular/core';
 import { CommonModule, NgClass, NgStyle } from '@angular/common'
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { StatusPipe } from '../../shared/pipes/status-pipe';
 import { TruncatePipe } from '../../shared/pipes/truncate-pipe';
+import{CourseService,course} from '../../Core/services/course-service';
+
 
 
 @Component({
@@ -10,35 +12,37 @@ import { TruncatePipe } from '../../shared/pipes/truncate-pipe';
   selector: 'app-feature',
   styleUrl: './feature.css',
   templateUrl: './feature.html',
+  providers:[CourseService]
 })
-export class Feature {
+export class Feature implements OnInit {
+  
+  constructor() { 
+  effect(() => {
+   localStorage.setItem('cart',JSON.stringify(this.Cart()));
+  });
+
+  }
+
+  ngOnInit(): void {
+    const storedCart = localStorage.getItem('cart');
+    if (storedCart) {
+      this.Cart.set(JSON.parse(storedCart));
+    }
+    setTimeout(()=>{this.addCourse()},10000)
+  
+  }
   totalRevenue:number=3.97656677;
     private route=inject(ActivatedRoute);
    private router=inject(Router);
-  category:string|null=this.route.snapshot.queryParamMap.get('category');
+     private courseService=inject(CourseService);
+  category=signal(this.route.snapshot.queryParamMap.get('category'));
   displayInfo(){
    let message:string=`Title:\n Description:\n Price:\n Capicity(2/40)`;
    alert(message);
   }
 
 
-
-   courses:course[]=[{id:1,title:"BackEnd(Asp.Net)",description:"123456789012345678901234567890muha",price:200,availableSeats:5
-    ,maximumSeats:20,Category:"BE",startDate:new Date(2026,11,15), discount:0.2,isActive:true},
-    {id:2,title:"Full Stack Developer(Asp.net+Angular)",description:"des2",
-      price:400,availableSeats:3,maximumSeats:30,Category:"FS",startDate:new Date(2026,10,7), discount:0.3,isActive:true},
-    {id:3,title:"Python",description:"des3",price:680,
-      availableSeats:2,maximumSeats:40,Category:"PY",startDate:new Date(2026,12,10), discount:0.4,isActive:true},
-    {id:4,title:"AI(Engineer)",description:"des4",price:400,availableSeats:17
-      ,maximumSeats:35,Category:"AI",startDate:new Date(2026,11,15), discount:0.5,isActive:true},
-    {id:5,title:"Networking",description:"des5",price:700,availableSeats:7
-      ,maximumSeats:35,Category:"networking",startDate:new Date(2026,11,15), discount:0.6,isActive:true},
-    {id:6,title:"Full stack(Rust+Angular)",description:"des6",
-      price:500,availableSeats:5,maximumSeats:50,Category:"FS",startDate:new Date(2026,11,15), discount:0.8,isActive:true},
-
-
-
-   ];
+ 
    changeStylebasedSeats(available:number,maxSeats:number){
     let seatPrecentage=available/maxSeats;
     return{
@@ -61,15 +65,22 @@ export class Feature {
 
 
 
+
+   }
+ 
+
+   addCourse(){
+    console.log("add course is called");
+    this.courseService.addCourse({id:7,title:"New Course",description:"des7",price:500,availableSeats:5,maximumSeats:50,Category:"FS",startDate:new Date(2026,11,15), discount:0.8,isActive:true});
    }
  
    
      getCourseByid(id:number){
-      let courseObj=this.courses.filter(obj=>obj.id===id);
-      return courseObj;
+   
+      return this.courseService.getCourseById(id);
      }
      filterByCategory(value:string){
-      this.category=value;
+      this.category.set(value);
       this.router.navigate(['/feature'],{
         queryParams:{category:value}
       })
@@ -82,29 +93,34 @@ export class Feature {
      }
      
      filterCategory(){
-      return this.courses.filter(obj=>!this.category||this.category===obj.Category);
+      return this.courseService.fikterByCategory(this.category());
      
      }
      clearFilter(){
-      this.category="";
+      this.category.set("");
       this.router.navigate(['/feature'])
      }
-      
+     Cart=signal<course[]>([]);
+     cartLength=computed(()=>this.Cart().length);
+     totalPrice=computed(()=>this.Cart().reduce((total,course)=>total+course.price,0));
 
+      
+addToCart(CourseObj:course){
+  this.Cart.update(value=>[...value,CourseObj]);
+ 
+
+
+
+}
+LoadDataFromAPI(){
+    this.courseService.egtAllCourseFromAPI().subscribe({
+      next:(data:any)=>{console.log(data)},
+      error:(err:any)=>{console.log(err)}
+     
+    });
+}
 
      
 }
-export interface course{
-  id:number;
-  title:string;
-  description:string;
-  price:number;
-  availableSeats:number;
-  maximumSeats:number;
-  Category:string;
-  startDate: Date;
-  discount:number;
-  isActive:boolean;
 
-}
 

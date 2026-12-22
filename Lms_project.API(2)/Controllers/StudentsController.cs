@@ -10,7 +10,7 @@ namespace Lms_project.API_2_.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = Roles.Admin)]
+    //[Authorize(Roles = Roles.Admin)]
     public class StudentsController(IStudentService _service) : ControllerBase
     {
         [HttpGet]
@@ -18,8 +18,14 @@ namespace Lms_project.API_2_.Controllers
         {
             try
             {
+                //throw new BadHttpRequestException("some thing wrong happened");
                 page = Math.Max(page, 1);
                 pageSize = Math.Clamp(pageSize, 1, 50);
+                if (page >= 3)
+                {
+                    throw new BadHttpRequestException("some thing wrong happened");
+
+                }
 
                 var allStds = await _service.GetAllStudentsAsync(page, pageSize);
                 return Ok(allStds);

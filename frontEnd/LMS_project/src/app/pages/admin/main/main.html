@@ -1,7 +1,41 @@
-<p>main works!</p>
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modernize Free Bootstrap Admin Template by Adminmart</title>
+  <link rel="shortcut icon" type="image/png" href="public/assets2/images/logos/favicon.png" />
+
+</head>
+
+<body>
+  <!--  Body Wrapper -->
+  <div class="page-wrapper" id="main-wrapper" data-layout="vertical" data-navbarbg="skin6" data-sidebartype="full"
+    data-sidebar-position="fixed" data-header-position="fixed">
+
+    <!--  App Topstrip -->
+      <app-top-strip></app-top-strip>
+  
+    <!-- Sidebar Start -->
+     <!--<app-sidebar></app-sidebar>-->
+  
+    <!--  Sidebar End -->
+    <!--  Main wrapper -->
+        <router-outlet></router-outlet>
+   
+  
+  </div>
+  <script src="../assets/libs/jquery/dist/jquery.min.js"></script>
+
+  <!-- solar icons -->
+  <script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.8/dist/iconify-icon.min.js"></script>
+</body>
+
+</html>
 <button routerLink="course">Courses</button>
 <button routerLink="std">Std</button>
 <button routerLink="reports">Reports</button>
 <div>
-    <router-outlet></router-outlet>
+  
 </div>

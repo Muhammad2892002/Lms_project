@@ -40,7 +40,8 @@ namespace Lms_project.API_2_.Controllers
             return Ok(new { message = $"The total number of courses is {count}" });
         }
         [HttpGet("Paged")]
-        [Authorize(Roles = Roles.Admin)]
+        [AllowAnonymous]
+     
         //[Route("GetAllCourses")]
         public async Task<ActionResult<PageResult<CourseResponseDto>>> GetAll([FromQuery] FilterByPriceDto filterByPrice, [FromQuery] int page = 1, [FromQuery] int pageSize = 10)
         {

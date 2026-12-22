@@ -20,6 +20,7 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using Microsoft.OpenApi;
 using System.Text;
+using Twilio.Jwt.Taskrouter;
 using Twilio.TwiML.Voice;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -62,6 +63,17 @@ builder.Services.AddHttpClient<ICurrencyService, CurrencyService>(client => {
 });
 builder.Services.AddHttpClient<IPaymentGateway, PayPalGateway>(client => {
     client.BaseAddress = new Uri($"{builder.Configuration["PayPal:BaseURL"]}");
+});
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAngular", policy =>
+    {
+        policy.WithOrigins("http://localhost:4200")
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+
+
+    });
 });
 
 
@@ -143,6 +155,7 @@ if (app.Environment.IsDevelopment())
 app.UseExceptionHandler();
 
 app.UseHttpsRedirection();
+app.UseCors("AllowAngular");
 app.UseStaticFiles();
 app.UseAuthentication();
 
